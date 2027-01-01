@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#14332a" />
+  <meta property="og:title" content="Private Table Invitation — Ayesha" />
+  <meta property="og:description" content="An evening of fine dining in Faisalabad. Select your venue, seating, and menu preferences." />
+  <title>Private Table Invitation — Ayesha</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #f6f1e7;
+      color: #163027;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle linen texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(176, 138, 72, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(20, 51, 42, 0.08) 0%, transparent 48%),
+        repeating-linear-gradient(0deg, rgba(22, 48, 39, 0.015) 0px, rgba(22, 48, 39, 0.015) 1px, transparent 1px, transparent 4px);
+      z-index: 0;
+    }
+
+    #shimmerCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .serif { font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif; }
+    .hidden { display: none !important; }
+
+    /* Cover Screen */
+    #coverScreen {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .cover-card {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      background: #14332a;
+      color: #f7f1e3;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 28px 65px rgba(20, 51, 42, 0.28), 0 8px 20px rgba(0, 0, 0, 0.14);
+      text-align: center;
+      animation: fadeUp 0.7s ease-out both;
+    }
+    .cover-inner {
+      border: 1px solid rgba(201, 164, 92, 0.65);
+      border-radius: 6px;
+      padding: 40px 24px 36px;
+      position: relative;
+    }
+    .cover-inner::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(201, 164, 92, 0.25);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #d6b676;
+      margin: 0 0 18px;
+    }
+    .crest-wrap {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 20px;
+      border-radius: 9999px;
+      border: 1px solid rgba(201, 164, 92, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 35% 30%, rgba(201, 164, 92, 0.22), rgba(20, 51, 42, 0.9));
+      box-shadow: 0 0 0 5px rgba(201, 164, 92, 0.12);
+    }
+    .crest-letter {
+      font-size: 36px;
+      color: #e8cfa0;
+      line-height: 1;
+      font-style: italic;
+    }
+    .cover-title {
+      font-size: clamp(1.9rem, 6.5vw, 2.5rem);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      color: #faf5ea;
+    }
+    .cover-name {
+      display: block;
+      font-style: italic;
+      color: #e8cfa0;
+      font-size: clamp(2.15rem, 7.5vw, 2.85rem);
+      margin-top: 2px;
+    }
+    .divider-line {
+      width: 84px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c9a45c, transparent);
+      margin: 18px auto;
+    }
+    .cover-desc {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: rgba(247, 241, 227, 0.76);
+      max-width: 300px;
+      margin: 0 auto 28px;
+    }
+    .gold-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid #d6b676;
+      background: linear-gradient(135deg, #c9a45c, #b08a48);
+      color: #10261f;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+    .gold-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .gold-btn:active { transform: scale(0.98); }
+
+    .emerald-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid #14332a;
+      background: #14332a;
+      color: #f7f1e3;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 14px 26px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+    .emerald-btn:hover { background: #1c473a; transform: translateY(-1px); }
+
+    .outline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid #b08a48;
+      background: transparent;
+      color: #163027;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 13px 22px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .outline-btn:hover { background: rgba(176, 138, 72, 0.1); }
+
+    .cover-foot {
+      margin: 22px 0 0;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(214, 182, 118, 0.65);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes revealIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Main Invitation Sheet */
+    #invitePage {
+      position: relative;
+      z-index: 10;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 14px 64px;
+    }
+
+    .sheet {
+      background: #fffdfa;
+      border: 1px solid rgba(176, 138, 72, 0.45);
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0 24px 60px rgba(20, 51, 42, 0.12);
+      animation: revealIn 0.65s ease-out both;
+    }
+    .sheet-inner {
+      border: 1px solid rgba(176, 138, 72, 0.3);
+      border-radius: 4px;
+      padding: 28px 18px 32px;
+    }
+    @media (min-width: 560px) {
+      .sheet-inner { padding: 40px 38px 44px; }
+    }
+
+    .header-band {
+      text-align: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(176, 138, 72, 0.3);
+      margin-bottom: 28px;
+    }
+    .header-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #9e7a3b;
+      margin: 0 0 8px;
+    }
+    .header-title {
+      font-size: clamp(1.9rem, 6vw, 2.7rem);
+      font-weight: 400;
+      margin: 0 0 10px;
+      color: #14332a;
+      line-height: 1.15;
+    }
+    .header-title em { color: #9e7a3b; }
+    .header-sub {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #4b5d56;
+      max-width: 470px;
+      margin: 0 auto;
+    }
+
+    /* Section steps */
+    .course-section {
+      margin-bottom: 30px;
+    }
+    .course-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .course-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9e7a3b;
+      white-space: nowrap;
+    }
+    .course-rule {
+      flex: 1;
+      height: 1px;
+      background: rgba(176, 138, 72, 0.35);
+    }
+    .course-title {
+      font-size: 21px;
+      font-weight: 400;
+      margin: 0 0 4px;
+      color: #14332a;
+    }
+    .course-hint {
+      font-size: 12.5px;
+      color: #5a6c65;
+      margin: 0 0 14px;
+    }
+
+    /* Venue cards */
+    .venue-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 560px) {
+      .venue-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .venue-card {
+      position: relative;
+      text-align: left;
+      width: 100%;
+      background: #faf6ee;
+      border: 1px solid rgba(176, 138, 72, 0.35);
+      border-radius: 6px;
+      padding: 16px 16px 15px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .venue-card:hover {
+      border-color: #14332a;
+      background: #f5efe3;
+      transform: translateY(-2px);
+    }
+    .venue-card.selected {
+      background: #14332a;
+      border-color: #c9a45c;
+      color: #f7f1e3;
+      box-shadow: 0 12px 26px rgba(20, 51, 42, 0.22);
+    }
+    .venue-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .venue-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9e7a3b;
+    }
+    .venue-card.selected .venue-badge { color: #e2c588; }
+    .venue-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      border: 1px solid rgba(176, 138, 72, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      color: transparent;
+    }
+    .venue-card.selected .venue-check {
+      background: #c9a45c;
+      border-color: #c9a45c;
+      color: #10261f;
+      font-weight: 800;
+    }
+    .venue-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 2px 0 3px;
+      line-height: 1.25;
+      color: #14332a;
+    }
+    .venue-card.selected .venue-name { color: #fffaf0; }
+    .venue-loc {
+      font-size: 12px;
+      color: #5b6d66;
+      margin: 0 0 9px;
+    }
+    .venue-card.selected .venue-loc { color: rgba(247, 241, 227, 0.72); }
+    .venue-sig {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #364942;
+      padding-top: 8px;
+      border-top: 1px solid rgba(176, 138, 72, 0.25);
+      margin: 0;
+    }
+    .venue-card.selected .venue-sig {
+      color: rgba(247, 241, 227, 0.88);
+      border-top-color: rgba(201, 164, 92, 0.35);
+    }
+
+    /* Option pills */
+    .option-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .opt-pill {
+      border: 1px solid rgba(176, 138, 72, 0.45);
+      background: #faf6ee;
+      color: #1c3930;
+      padding: 9px 14px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .opt-pill:hover { border-color: #14332a; background: #f2eadc; }
+    .opt-pill.selected {
+      background: #14332a;
+      border-color: #14332a;
+      color: #f7f1e3;
+      font-weight: 600;
+    }
+
+    .sub-group { margin-bottom: 16px; }
+    .sub-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #6a7c75;
+      margin-bottom: 8px;
+    }
+
+    /* Note input */
+    .note-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 5px;
+      border: 1px solid rgba(176, 138, 72, 0.45);
+      background: #faf6ee;
+      color: #163027;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .note-input::placeholder { color: #7e8d87; }
+    .note-input:focus { border-color: #14332a; background: #ffffff; }
+
+    /* Etiquette / Details strip */
+    .details-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 16px 18px;
+      border-radius: 6px;
+      background: #f5efe3;
+      border: 1px solid rgba(176, 138, 72, 0.35);
+      margin: 8px 0 26px;
+      font-size: 12.5px;
+    }
+    @media (min-width: 520px) {
+      .details-box { grid-template-columns: repeat(3, 1fr); text-align: center; }
+    }
+    .detail-item strong {
+      display: block;
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #9e7a3b;
+      margin-bottom: 3px;
+    }
+    .detail-item span { color: #243b33; }
+
+    .cta-area { text-align: center; }
+    .error-msg {
+      color: #9f1239;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin: 10px 0 0;
+    }
+
+    /* Confirmation Reservation Card */
+    #confirmedSection {
+      animation: revealIn 0.65s ease-out both;
+    }
+    .ticket-card {
+      background: #14332a;
+      color: #f7f1e3;
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 22px 54px rgba(20, 51, 42, 0.28);
+      margin-bottom: 18px;
+    }
+    .ticket-inner {
+      border: 1px solid rgba(201, 164, 92, 0.72);
+      border-radius: 6px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .ticket-status {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #10261f;
+      background: #d6b676;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      margin-bottom: 14px;
+    }
+    .ticket-title {
+      font-size: 28px;
+      font-weight: 400;
+      margin: 0 0 4px;
+      color: #fffaf0;
+    }
+    .ticket-ref {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: rgba(232, 207, 160, 0.8);
+      margin: 0 0 18px;
+    }
+    .ticket-rows {
+      text-align: left;
+      max-width: 440px;
+      margin: 0 auto 20px;
+      border-top: 1px solid rgba(201, 164, 92, 0.35);
+      border-bottom: 1px solid rgba(201, 164, 92, 0.35);
+      padding: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+    .t-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .t-key {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #d6b676;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .t-val {
+      text-align: right;
+      color: #fffaf0;
+      font-weight: 500;
+    }
+    .ticket-note {
+      font-size: 13px;
+      font-style: italic;
+      color: rgba(247, 241, 227, 0.78);
+      margin: 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .copied-toast {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #14332a;
+      margin-top: 10px;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 18px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7b663e;
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .footer-sign {
+      text-align: center;
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7e8d87;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="shimmerCanvas" aria-hidden="true"></canvas>
+
+  <!-- Step 1: Private Concierge Cover -->
+  <section id="coverScreen">
+    <div class="cover-card">
+      <div class="cover-inner">
+        <p class="kicker">Private Table Reservation · Faisalabad</p>
+        <div class="crest-wrap">
+          <span class="crest-letter serif">A</span>
+        </div>
+        <h1 class="cover-title serif">
+          An Evening Reserved for
+          <span class="cover-name">Ayesha</span>
+        </h1>
+        <div class="divider-line"></div>
+        <p class="cover-desc">
+          Great food, refined seating, zero rush, and every detail handled. Please select your preferred table and evening below.
+        </p>
+        <button id="openInviteBtn" type="button" class="gold-btn">Open Invitation</button>
+        <p class="cover-foot">Table for Two · 2027</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2: Interactive Fine-Dining Invitation -->
+  <main id="invitePage" class="hidden">
+    <div class="sheet">
+      <div class="sheet-inner">
+
+        <header class="header-band">
+          <p class="header-kicker">Chef’s Table &amp; Ambiance · Faisalabad</p>
+          <h1 class="header-title serif">Your Evening, <em>Your Way</em></h1>
+          <p class="header-sub">
+            Because good company deserves an extraordinary table. Choose where we’re dining, the seating you love, and what you’re craving — I’ll handle the reservation.
+          </p>
+        </header>
+
+        <form id="rsvpForm">
+          <!-- Course 01: Venue -->
+          <section class="course-section">
+            <div class="course-label">
+              <span class="course-num">01 · Select Your Table</span>
+              <span class="course-rule"></span>
+            </div>
+            <h2 class="course-title serif">Choose the Setting</h2>
+            <p class="course-hint">Curated for luxury food, refined interiors, and comfortable seating in Faisalabad.</p>
+            <div id="venueGrid" class="venue-grid"></div>
+          </section>
+
+          <!-- Course 02: Timing & Seating -->
+          <section class="course-section">
+            <div class="course-label">
+              <span class="course-num">02 · Time &amp; Atmosphere</span>
+              <span class="course-rule"></span>
+            </div>
+            <h2 class="course-title serif">When &amp; Where to Sit</h2>
+            <p class="course-hint">Pick the evening and seating style that feels best to you.</p>
+
+            <div class="sub-group">
+              <span class="sub-label">Preferred Day</span>
+              <div id="dayRow" class="option-row"></div>
+            </div>
+
+            <div class="sub-group">
+              <span class="sub-label">Dining Slot</span>
+              <div id="timeRow" class="option-row"></div>
+            </div>
+
+            <div class="sub-group" style="margin-bottom:0;">
+              <span class="sub-label">Seating Preference</span>
+              <div id="seatRow" class="option-row"></div>
+            </div>
+          </section>
+
+          <!-- Course 03: Tasting Cravings -->
+          <section class="course-section">
+            <div class="course-label">
+              <span class="course-num">03 · Menu Mood</span>
+              <span class="course-rule"></span>
+            </div>
+            <h2 class="course-title serif">What’s on the Table?</h2>
+            <p class="course-hint">Select as many starters, mains, or desserts as you’d like to order.</p>
+            <div id="cravingRow" class="option-row"></div>
+          </section>
+
+          <!-- Course 04: Personal Note -->
+          <section class="course-section" style="margin-bottom:20px;">
+            <div class="course-label">
+              <span class="course-num">04 · Special Requests</span>
+              <span class="course-rule"></span>
+            </div>
+            <label for="specialNote" class="course-hint" style="display:block;margin-bottom:8px;">Any favorite dish, café, song, or dietary preference? (Optional)</label>
+            <input id="specialNote" class="note-input" type="text" maxlength="120" placeholder="e.g., extra spicy, window seat, molten lava cake at the end…" />
+          </section>
+
+          <div class="details-box">
+            <div class="detail-item">
+              <strong>Dress Code</strong>
+              <span>Effortlessly dressed up</span>
+            </div>
+            <div class="detail-item">
+              <strong>Reservation</strong>
+              <span>Booked for Ayesha + 1</span>
+            </div>
+            <div class="detail-item">
+              <strong>Hosted By</strong>
+              <span>On me — zero exceptions</span>
+            </div>
+          </div>
+
+          <div class="cta-area">
+            <button type="submit" class="gold-btn" style="padding:15px 34px;">Confirm My Reservation</button>
+            <p id="formError" class="error-msg hidden">Please choose a restaurant to reserve your table.</p>
+          </div>
+        </form>
+
+        <!-- Step 3: Confirmed Luxury Reservation Ticket -->
+        <section id="confirmedSection" class="hidden">
+          <div class="ticket-card">
+            <div class="ticket-inner">
+              <span class="ticket-status">Reservation Confirmed</span>
+              <h2 class="ticket-title serif">Table for Ayesha</h2>
+              <p id="ticketRef" class="ticket-ref">REF · FSD-2027-AY</p>
+
+              <div class="ticket-rows">
+                <div class="t-row">
+                  <span class="t-key">Venue</span>
+                  <span id="cVenue" class="t-val"></span>
+                </div>
+                <div class="t-row">
+                  <span class="t-key">When</span>
+                  <span id="cWhen" class="t-val"></span>
+                </div>
+                <div class="t-row">
+                  <span class="t-key">Seating</span>
+                  <span id="cSeat" class="t-val"></span>
+                </div>
+                <div class="t-row">
+                  <span class="t-key">Menu Mood</span>
+                  <span id="cCravings" class="t-val"></span>
+                </div>
+                <div id="cNoteRow" class="t-row hidden">
+                  <span class="t-key">Note</span>
+                  <span id="cNote" class="t-val"></span>
+                </div>
+              </div>
+
+              <p class="ticket-note serif">“Take a screenshot or tap below to send your table selection — I’ll confirm the booking right away.”</p>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <a id="whatsappBtn" class="emerald-btn" target="_blank" rel="noopener">Send via WhatsApp</a>
+            <button id="copyBtn" type="button" class="outline-btn">Copy Reservation Details</button>
+          </div>
+          <p id="copiedToast" class="copied-toast hidden">Copied! Paste it in chat to lock it in ✨</p>
+          <button id="editBtn" type="button" class="back-link">← Change selection</button>
+        </section>
+
+        <p class="footer-sign">Curated exclusively for Ayesha · Faisalabad</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const VENUES = [
+      {
+        id: "serena",
+        badge: "5-Star Heritage",
+        name: "Faisalabad Serena Hotel",
+        loc: "Lyallpur / Rakaposhi Courtyard · Civil Lines",
+        sig: "Signature: Refined high-tea spread, serene garden patio & hotel-level service."
+      },
+      {
+        id: "sachi",
+        badge: "4.6★ Chic Modern",
+        name: "Sachi – The Asian Fusion",
+        loc: "7th Faisal Lane, Sitara Tower · Civil Lines",
+        sig: "Signature: Upscale interiors, crispy prawns, pan-Asian mains & artisan mocktails."
+      },
+      {
+        id: "silverspoon",
+        badge: "Refined Classic",
+        name: "Silver Spoon Continental",
+        loc: "Kohinoor City, Faisalabad",
+        sig: "Signature: Warm booth seating, dynamite shrimps, prime steaks & continental pasta."
+      },
+      {
+        id: "portobello",
+        badge: "Intimate Upscale",
+        name: "Portobello",
+        loc: "Do Burj Plaza · Kohinoor City",
+        sig: "Signature: Elegant dining room, Italian classics & indulgent plated desserts."
+      }
+    ];
+
+    const DAYS = ["This Friday", "This Saturday", "This Sunday", "Next Weekend", "Pick a day together"];
+    const TIMES = ["High-Tea · 4:00 PM", "Early Dinner · 6:30 PM", "Candlelit Dinner · 8:00 PM"];
+    const SEATS = ["Quiet Corner Booth", "Garden / Outdoor Courtyard", "Window Table", "Best Available"];
+    const CRAVINGS = [
+      "Dynamite Shrimps",
+      "Prime Steak",
+      "Asian Fusion / Sushi",
+      "Creamy Pasta",
+      "High-Tea Towers",
+      "Molten Lava Cake",
+      "Tiramisu / Cheesecake",
+      "Signature Mocktails",
+      "Artisan Coffee"
+    ];
+
+    let selectedVenue = VENUES[0];
+    let selectedDay = DAYS[1];
+    let selectedTime = TIMES[1];
+    let selectedSeat = SEATS[0];
+    const selectedCravings = new Set(["Dynamite Shrimps", "Molten Lava Cake"]);
+
+    // Gentle luxury chime
+    let audioCtx = null;
+    function playChime() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        const now = audioCtx.currentTime;
+        [523.25, 659.25, 783.99, 987.77].forEach((f, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + i * 0.08);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + i * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.65);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.08); osc.stop(now + i * 0.08 + 0.7);
+        });
+      } catch (_) {}
+    }
+
+    // Subtle champagne-gold leaf shimmer burst
+    const canvas = document.getElementById('shimmerCanvas');
+    const ctx = canvas.getContext('2d');
+    const flakes = [];
+    let animId = null;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function burstGold(count = 42) {
+      const colors = ['#c9a45c', '#e8cfa0', '#d6b676', '#14332a', '#b08a48'];
+      const W = window.innerWidth, H = window.innerHeight;
+      for (let i = 0; i < count; i++) {
+        flakes.push({
+          x: W / 2 + (Math.random() - 0.5) * 160,
+          y: H * 0.36 + (Math.random() - 0.5) * 60,
+          vx: (Math.random() - 0.5) * 6.5,
+          vy: -2.8 - Math.random() * 4.5,
+          w: 5 + Math.random() * 5,
+          h: 3 + Math.random() * 3,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.18,
+          life: 1,
+          decay: 0.009 + Math.random() * 0.006,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+      if (!animId) stepFlakes();
+    }
+
+    function stepFlakes() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (let i = flakes.length - 1; i >= 0; i--) {
+        const f = flakes[i];
+        f.x += f.vx; f.y += f.vy; f.vy += 0.12; f.vx *= 0.99; f.rot += f.vrot; f.life -= f.decay;
+        if (f.life <= 0) { flakes.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = f.life;
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.rot);
+        ctx.fillStyle = f.color;
+        ctx.fillRect(-f.w / 2, -f.h / 2, f.w, f.h);
+        ctx.restore();
+      }
+      if (flakes.length > 0) animId = requestAnimationFrame(stepFlakes);
+      else { ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); animId = null; }
+    }
+
+    // Build Venue Grid
+    const venueGrid = document.getElementById('venueGrid');
+    function renderVenues() {
+      venueGrid.innerHTML = '';
+      VENUES.forEach((v) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'venue-card' + (selectedVenue && selectedVenue.id === v.id ? ' selected' : '');
+        btn.innerHTML = `
+          <div class="venue-top">
+            <span class="venue-badge">${v.badge}</span>
+            <span class="venue-check">✓</span>
+          </div>
+          <div class="venue-name serif">${v.name}</div>
+          <p class="venue-loc">${v.loc}</p>
+          <p class="venue-sig">${v.sig}</p>
+        `;
+        btn.addEventListener('click', () => {
+          selectedVenue = v;
+          document.getElementById('formError').classList.add('hidden');
+          renderVenues();
+        });
+        venueGrid.appendChild(btn);
+      });
+    }
+
+    function renderSingleRow(containerId, items, getSelected, onPick) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = '';
+      items.forEach((item) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-pill' + (getSelected() === item ? ' selected' : '');
+        b.textContent = item;
+        b.addEventListener('click', () => {
+          onPick(item);
+          renderSingleRow(containerId, items, getSelected, onPick);
+        });
+        el.appendChild(b);
+      });
+    }
+
+    function renderCravings() {
+      const el = document.getElementById('cravingRow');
+      el.innerHTML = '';
+      CRAVINGS.forEach((c) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-pill' + (selectedCravings.has(c) ? ' selected' : '');
+        b.textContent = (selectedCravings.has(c) ? '✓ ' : '') + c;
+        b.addEventListener('click', () => {
+          if (selectedCravings.has(c)) selectedCravings.delete(c);
+          else selectedCravings.add(c);
+          renderCravings();
+        });
+        el.appendChild(b);
+      });
+    }
+
+    renderVenues();
+    renderSingleRow('dayRow', DAYS, () => selectedDay, (v) => selectedDay = v);
+    renderSingleRow('timeRow', TIMES, () => selectedTime, (v) => selectedTime = v);
+    renderSingleRow('seatRow', SEATS, () => selectedSeat, (v) => selectedSeat = v);
+    renderCravings();
+
+    // Open cover -> Invitation sheet
+    document.getElementById('openInviteBtn').addEventListener('click', () => {
+      playChime();
+      burstGold(28);
+      document.getElementById('coverScreen').classList.add('hidden');
+      document.getElementById('invitePage').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Submit RSVP
+    let lastSummary = '';
+    document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!selectedVenue) {
+        document.getElementById('formError').classList.remove('hidden');
+        return;
+      }
+      const note = document.getElementById('specialNote').value.trim();
+      const cravingsText = selectedCravings.size ? [...selectedCravings].join(', ') : "Chef's choice";
+      const refCode = 'FSD-2027-AY' + String(Math.floor(10 + Math.random() * 89));
+
+      document.getElementById('ticketRef').textContent = `REF · ${refCode}`;
+      document.getElementById('cVenue').textContent = selectedVenue.name;
+      document.getElementById('cWhen').textContent = `${selectedDay} · ${selectedTime}`;
+      document.getElementById('cSeat').textContent = selectedSeat;
+      document.getElementById('cCravings').textContent = cravingsText;
+
+      const noteRow = document.getElementById('cNoteRow');
+      if (note) {
+        document.getElementById('cNote').textContent = note;
+        noteRow.classList.remove('hidden');
+      } else {
+        noteRow.classList.add('hidden');
+      }
+
+      lastSummary =
+        `Table Reservation Confirmed ✨\n` +
+        `Ref: ${refCode}\n` +
+        `Guest: Ayesha (+1)\n` +
+        `Venue: ${selectedVenue.name}\n` +
+        `When: ${selectedDay} · ${selectedTime}\n` +
+        `Seating: ${selectedSeat}\n` +
+        `Cravings: ${cravingsText}` +
+        (note ? `\nNote: ${note}` : '');
+
+      document.getElementById('whatsappBtn').href = `https://wa.me/?text=${encodeURIComponent(lastSummary)}`;
+
+      document.getElementById('rsvpForm').classList.add('hidden');
+      document.getElementById('confirmedSection').classList.remove('hidden');
+      playChime();
+      burstGold(56);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const toast = document.getElementById('copiedToast');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastSummary).then(() => {
+          toast.classList.remove('hidden');
+          setTimeout(() => toast.classList.add('hidden'), 3200);
+        }).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = lastSummary;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 3200);
+      }
+    });
+
+    document.getElementById('editBtn').addEventListener('click', () => {
+      document.getElementById('confirmedSection').classList.add('hidden');
+      document.getElementById('rsvpForm').classList.remove('hidden');
+      document.getElementById('copiedToast').classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
